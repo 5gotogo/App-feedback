@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Send Feedback</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: #f2f2f7;
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 16px 40px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+      padding: 32px 24px 28px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .header {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(145deg, #007aff, #0051d4);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.3);
+    }
+
+    .icon svg {
+      width: 30px;
+      height: 30px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1c1c1e;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #8e8e93;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .textarea-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      padding: 16px;
+      font-size: 16px;
+      font-family: inherit;
+      color: #1c1c1e;
+      background: #f2f2f7;
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      resize: none;
+      outline: none;
+      line-height: 1.5;
+      transition: border-color 0.2s, background 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    textarea::placeholder {
+      color: #aeaeb2;
+    }
+
+    textarea:focus {
+      background: #fff;
+      border-color: #007aff;
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 12px;
+      color: #aeaeb2;
+      margin-top: 6px;
+      transition: color 0.2s;
+    }
+
+    .char-count.near-limit {
+      color: #ff9500;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #fff;
+      background: #007aff;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s, opacity 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+      letter-spacing: -0.2px;
+      margin-top: 4px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+      background: #0060d0;
+    }
+
+    button:disabled {
+      background: #c7c7cc;
+      cursor: default;
+      transform: none;
+    }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 14px;
+      background: #e8f5e9;
+      border-radius: 12px;
+      color: #2e7d32;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 14px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .success-msg.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body { background: #1c1c1e; }
+      .card { background: #2c2c2e; box-shadow: 0 2px 20px rgba(0,0,0,0.3), 0 0 0 0.5px rgba(255,255,255,0.06); }
+      h1 { color: #f2f2f7; }
+      textarea { background: #1c1c1e; color: #f2f2f7; }
+      textarea:focus { background: #111; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <h1>Send Feedback</h1>
+      <p class="subtitle">Tell us how we can improve the app.</p>
+    </div>
+
+    <div class="textarea-wrap">
+      <textarea
+        id="feedback"
+        placeholder="Type your feedback here..."
+        maxlength="2000"
+        autocorrect="on"
+        spellcheck="true"
+      ></textarea>
+    </div>
+    <div class="char-count"><span id="count">0</span> / 2000</div>
+
+    <button id="send-btn" disabled onclick="sendFeedback()">Send Feedback</button>
+
+    <div class="success-msg" id="success">
+      Opening Mail app… Thanks for your feedback!
+    </div>
+  </div>
+
+  <script>
+    const textarea = document.getElementById('feedback');
+    const btn      = document.getElementById('send-btn');
+    const countEl  = document.getElementById('count');
+    const success  = document.getElementById('success');
+
+    textarea.addEventListener('input', () => {
+      const len = textarea.value.length;
+      countEl.textContent = len;
+      btn.disabled = len === 0;
+      countEl.parentElement.classList.toggle('near-limit', len > 1800);
+    });
+
+    function sendFeedback() {
+      const text = textarea.value.trim();
+      if (!text) {
+        alert('Please enter your feedback before sending.');
+        textarea.focus();
+        return;
+      }
+
+      const to      = '727268425@qq.com';
+      const subject = encodeURIComponent('App Feedback');
+      const body    = encodeURIComponent(text);
+      const mailto  = `mailto:${to}?subject=${subject}&body=${body}`;
+
+      window.location.href = mailto;
+
+      success.classList.add('show');
+      setTimeout(() => success.classList.remove('show'), 5000);
+    }
+  </script>
+</body>
+</html>
